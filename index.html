@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yizan Dai — Robotics Researcher</title>
+<meta name="description" content="Yizan Dai — undergraduate researcher at Peking University, working on robot manipulation, grasping, and tool design and tool-use.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#15120d;
+    --paper-2:#211b13;
+    --ink:#ece4d6;
+    --muted:#9b9082;
+    --accent:#e2693f;
+    --accent-soft:rgba(226,105,63,0.13);
+    --line:rgba(236,228,214,0.15);
+    --line-soft:rgba(236,228,214,0.07);
+    --serif:'Newsreader',Georgia,serif;
+    --display:'Fraunces','Newsreader',serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:18px;
+    line-height:1.65;
+    font-weight:380;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* warm radial glow + grain */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(1200px 700px at 78% -8%,rgba(226,105,63,0.10),transparent 60%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.55;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 32px;}
+
+  .kicker{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);}
+  .sec-label{font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px;margin-bottom:42px;}
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line);}
+  .sec-num{color:var(--accent);font-weight:700;}
+
+  a{color:inherit;}
+
+  /* nav */
+  nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:30px 0 0;}
+  .brand{font-family:var(--mono);font-size:13px;letter-spacing:0.1em;font-weight:700;}
+  .brand .dot{color:var(--accent);}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{font-family:var(--mono);font-size:12.5px;letter-spacing:0.06em;text-decoration:none;color:var(--muted);transition:color .25s ease;}
+  .nav-links a:hover{color:var(--accent);}
+
+  /* hero */
+  header{padding:84px 0 66px;}
+  .hero-grid{display:grid;grid-template-columns:1fr 250px;gap:56px;align-items:start;}
+  .hero h1{font-family:var(--display);font-weight:340;font-size:clamp(56px,11vw,108px);line-height:0.92;letter-spacing:-0.025em;margin:18px 0 0;font-optical-sizing:auto;}
+  .hero h1 em{font-style:italic;color:var(--accent);font-weight:340;}
+  .affil{margin-top:24px;font-family:var(--mono);font-size:13px;letter-spacing:0.02em;color:var(--muted);line-height:1.7;}
+  .affil a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:all .2s;}
+  .affil a:hover{color:var(--accent);border-color:var(--accent);}
+  .lead{margin-top:22px;font-size:18px;color:var(--muted);max-width:48ch;line-height:1.7;}
+
+  .portrait-wrap{position:relative;}
+  .portrait-wrap img{
+    width:100%;display:block;border:1px solid var(--line);border-radius:2px;
+    filter:saturate(1.02);
+    box-shadow:0 18px 50px -22px rgba(0,0,0,0.7);
+  }
+  .portrait-wrap .cap{
+    position:absolute;bottom:10px;right:12px;
+    font-family:var(--mono);font-size:10px;letter-spacing:0.1em;
+    color:#f4ece0;text-shadow:0 1px 4px rgba(0,0,0,0.8);
+  }
+
+  .links{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px;}
+  .links a{font-family:var(--mono);font-size:12.5px;letter-spacing:0.04em;text-decoration:none;padding:9px 15px;border:1px solid var(--line);border-radius:2px;color:var(--ink);transition:all .22s ease;display:inline-flex;align-items:center;gap:7px;}
+  .links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+  .links a .ar{color:var(--accent);}
+
+  section{padding:70px 0;border-top:1px solid var(--line-soft);}
+
+  .about-body{font-size:21px;line-height:1.72;max-width:62ch;}
+  .about-body p+p{margin-top:22px;}
+  .about-body strong{font-weight:600;color:var(--ink);}
+  .about-body .hl{color:var(--accent);font-style:italic;}
+
+  .interests{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);}
+  .interest{background:var(--paper);padding:26px 24px 30px;}
+  .interest .n{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.1em;}
+  .interest h3{font-family:var(--display);font-weight:380;font-size:23px;line-height:1.15;margin-top:14px;letter-spacing:-0.01em;}
+  .interest p{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55;}
+
+  .goal{margin-top:48px;border-left:3px solid var(--accent);background:var(--accent-soft);padding:28px 30px;}
+  .goal .lbl{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);}
+  .goal p{font-family:var(--display);font-weight:360;font-size:clamp(22px,3.2vw,30px);line-height:1.32;margin-top:12px;letter-spacing:-0.01em;}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:120px 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line-soft);}
+  .edu:first-of-type{border-top:1px solid var(--line-soft);}
+  .edu .when{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:5px;font-weight:500;}
+  .edu h3{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.25;letter-spacing:-0.01em;}
+  .edu .inst{font-size:16px;color:var(--muted);margin-top:6px;}
+  .edu .note{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:0.03em;}
+  .edu .note em{color:var(--accent);font-style:normal;}
+
+  /* news */
+  .news-item{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:15px 0;font-size:16.5px;}
+  .news-item .date{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:3px;}
+  .news-item .date .dot{color:var(--accent);}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:48px 0 60px;margin-top:30px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;}
+  footer .f-name{font-family:var(--display);font-size:30px;font-weight:360;letter-spacing:-0.01em;}
+  footer .f-meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.9;text-align:right;letter-spacing:0.04em;}
+  footer .f-meta a{color:var(--muted);text-decoration:none;transition:color .2s;}
+  footer .f-meta a:hover{color:var(--accent);}
+
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+  .rv.in{opacity:1;transform:none;}
+
+  @media(max-width:760px){
+    body{font-size:17px;}
+    .wrap{padding:0 22px;}
+    .nav-links{display:none;}
+    .hero-grid{grid-template-columns:1fr;gap:34px;}
+    .portrait-wrap{max-width:260px;}
+    .interests{grid-template-columns:1fr;}
+    .edu{grid-template-columns:1fr;gap:6px;}
+    .edu .when{padding-top:0;}
+    .news-item{grid-template-columns:1fr;gap:2px;}
+    footer{flex-direction:column;align-items:start;}
+    footer .f-meta{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ NAV ============ -->
+  <nav class="rv">
+    <div class="brand">YIZAN&nbsp;DAI<span class="dot">.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#education">Education</a>
+      <a href="#news">News</a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header>
+    <div class="hero-grid">
+      <div class="hero">
+        <div class="kicker rv">Robotics · Manipulation</div>
+        <h1 class="rv">Yizan<br><em>Dai</em></h1>
+        <p class="affil rv">Undergraduate, Tong Class &rsquo;25<br>
+          <a href="https://yuanpei.pku.edu.cn" target="_blank" rel="noopener">Yuanpei College, Peking University</a>
+        </p>
+        <p class="lead rv">I work on robot manipulation, grasping, and tool design and tool-use &mdash; toward general-purpose robots that are genuinely useful in everyday human environments.</p>
+
+        <div class="links rv">
+          <a href="mailto:dyz070606@gmail.com">Email <span class="ar">&#8599;</span></a>
+          <a href="https://github.com/look-dyz" target="_blank" rel="noopener">GitHub <span class="ar">&#8599;</span></a>
+        </div>
+      </div>
+
+      <div class="portrait-wrap rv">
+        <img src="photo.jpg" alt="Yizan Dai">
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="sec-label rv"><span class="sec-num">01</span> About</div>
+    <div class="about-body rv">
+      <p>I am an undergraduate in <strong>General Artificial Intelligence</strong> at Peking University (Tong Class &rsquo;25, Yuanpei College). My research is in <strong>robotics</strong> &mdash; how machines can physically interact with the world by picking things up, holding them stably, and using objects as tools.</p>
+      <p>I&rsquo;m especially interested in <strong>manipulation</strong> and <strong>tool-use</strong>: not just grasping an object, but understanding what it affords and how to wield it. My long-term goal is to help realize <span class="hl">embodied intelligence</span>.</p>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research">
+    <div class="sec-label rv"><span class="sec-num">02</span> Research Interests</div>
+    <div class="interests rv">
+      <div class="interest">
+        <div class="n">01</div>
+        <h3>Robotics</h3>
+        <p>Building robots that perceive, plan, and act in the physical world.</p>
+      </div>
+      <div class="interest">
+        <div class="n">02</div>
+        <h3>Manipulation</h3>
+        <p>Stable grasping and dexterous manipulation across diverse objects.</p>
+      </div>
+      <div class="interest">
+        <div class="n">03</div>
+        <h3>Tool Design &amp; Tool-use</h3>
+        <p>Designing tools and learning to use them &mdash; extending what a robot can do.</p>
+      </div>
+    </div>
+    <div class="goal rv">
+      <div class="lbl">Long-term Goal</div>
+      <p>Realizing embodied intelligence &mdash; agents that learn to perceive, reason, and act through physical interaction, and that generalize to the open, unstructured world.</p>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <div class="sec-label rv"><span class="sec-num">03</span> Education</div>
+    <div class="rv">
+      <div class="edu">
+        <div class="when">2025&ndash;</div>
+        <div>
+          <h3>BSc in General Artificial Intelligence</h3>
+          <div class="inst">Peking University &middot; Yuanpei College</div>
+          <div class="note"><em>Tong Class &rsquo;25</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWS ============ -->
+  <section id="news">
+    <div class="sec-label rv"><span class="sec-num">04</span> News</div>
+    <div class="rv">
+      <!-- Replace with your real updates; duplicate a .news-item to add more -->
+      <div class="news-item">
+        <div class="date"><span class="dot">&#9679;</span> 2025</div>
+        <div>Launched this website. More updates to come.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="f-name">Yizan&nbsp;Dai</div>
+    <div class="f-meta">
+      Yuanpei College, Peking University<br>
+      <a href="mailto:dyz070606@gmail.com">dyz070606@gmail.com</a> &middot;
+      <a href="https://github.com/look-dyz" target="_blank" rel="noopener">github/look-dyz</a><br>
+      &copy; <span id="yr"></span> Yizan Dai
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const items = [...document.querySelectorAll('.rv')];
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  items.forEach(el=>io.observe(el));
+
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('header .rv, nav.rv').forEach((el,i)=>{
+      el.style.transitionDelay = (i*0.08)+'s';
+      el.classList.add('in');
+    });
+  });
+</script>
+
+</body>
+</html>
